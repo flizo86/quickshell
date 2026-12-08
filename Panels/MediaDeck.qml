@@ -160,7 +160,7 @@ PanelWindow {
             height: 20
             anchors.right: parent.left
             anchors.rightMargin: -1
-            y: -cardContainer.y 
+            y: 4
             visible: cardContainer.y >= -20
 
             onPaint: {
@@ -168,9 +168,13 @@ PanelWindow {
                 ctx.reset();
                 ctx.fillStyle = "#a2d7b4";
                 ctx.beginPath();
-                ctx.moveTo(21, 0);
-                ctx.lineTo(21, 20);
-                ctx.arcTo(0, 0, 0, 0, 15);
+                ctx.moveTo(0, 0);
+                ctx.lineTo(20, 0);
+                ctx.lineTo(20, 20);
+                ctx.lineTo(0, 0);
+
+                ctx.arcTo(20, 20, 20, 20, 50);
+a
                 ctx.closePath();
                 ctx.fill();
             }
@@ -204,6 +208,7 @@ PanelWindow {
             spacing: 12
 
             ClockPill {}
+            MediaPill {}
         }
 
     }
